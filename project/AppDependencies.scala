@@ -20,8 +20,8 @@ import sbt.*
 object AppDependencies {
 
   private val playVersion      = "-play-30"
-  private val bootstrap        = "10.9.0"
-  private val hmrcMongoVersion = "2.14.0"
+  private val bootstrap        = "10.10.0"
+  private val hmrcMongoVersion = "2.15.0"
 
   val compile: Seq[ModuleID] = Seq(
     "uk.gov.hmrc.mongo" %% s"hmrc-mongo$playVersion"        % hmrcMongoVersion,
@@ -34,6 +34,10 @@ object AppDependencies {
     "uk.gov.hmrc.mongo" %% s"hmrc-mongo-test$playVersion" % hmrcMongoVersion
   ).map(_ % Test)
 
-  def apply(): Seq[ModuleID] = compile ++ test
+  val overrides: Seq[ModuleID] = Seq(
+    "com.rabbitmq"        % "amqp-client"   % "5.38.0", // CVE-2026-106122/CVE-2026-106121/XRAY-1167491
+  )
+
+  def apply(): Seq[ModuleID] = compile ++ test ++ overrides
 
 }
