@@ -43,6 +43,9 @@ lazy val microservice = Project(appName, file("."))
   .settings(
     scalacOptions += "-Xlint:-unused",
     libraryDependencies ++= AppDependencies(),
+    excludeDependencies ++= Seq(
+      ExclusionRule("io.jsonwebtoken", "jjwt-impl")
+    ),
     retrieveManaged := true,
     routesGenerator := InjectedRoutesGenerator,
     Test / Keys.fork := true
